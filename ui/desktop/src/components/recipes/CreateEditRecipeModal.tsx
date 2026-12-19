@@ -13,6 +13,7 @@ import { toastSuccess, toastError } from '../../toasts';
 import { saveRecipe } from '../../recipe/recipe_management';
 import { errorMessage } from '../../utils/conversionUtils';
 import { defineMessages, useIntl } from '../../i18n';
+import { brandLinks } from '../../brandAssets';
 
 const i18n = defineMessages({
   createRecipeTitle: {
@@ -504,7 +505,7 @@ export default function CreateEditRecipeModal({
                   ? intl.formatMessage(i18n.createSubtitle)
                   : intl.formatMessage(i18n.editSubtitle)}{' '}
                 <a
-                  href="https://goose-docs.ai/docs/guides/recipes/"
+                  href={`${brandLinks.docs}/docs/guides/recipes/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-blue-500 hover:text-blue-600 hover:underline"

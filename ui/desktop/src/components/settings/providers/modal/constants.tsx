@@ -1,1 +1,3 @@
-export const QUICKSTART_GUIDE_URL = 'https://goose-docs.ai/docs/quickstart';
+import { brandLinks } from '../../../../brandAssets';
+
+export const QUICKSTART_GUIDE_URL = `${brandLinks.docs}/docs/quickstart`;

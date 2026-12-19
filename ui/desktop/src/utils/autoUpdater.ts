@@ -16,6 +16,7 @@ import { githubUpdater, isInstallerManaged } from './githubUpdater';
 import { loadRecentDirs } from './recentDirs';
 import { errorMessage } from './conversionUtils';
 import { UPDATES_ENABLED } from '../updates';
+import { brandUpdateFeed } from '../brandMain';
 import {
   trackUpdateCheckStarted,
   trackUpdateCheckCompleted,
@@ -61,6 +62,7 @@ export function getAutoDownloadDisabled(): boolean {
 // uses the GitHub fallback: the fallback's directory swap would delete the uninstaller.
 function canUseGithubFallback(error: Error): boolean {
   return (
+    !brandUpdateFeed &&
     !isInstallerManaged(app.getPath('exe')) &&
     (error.message.includes('HttpError: 404') ||
       error.message.includes('ERR_CONNECTION_REFUSED') ||
@@ -357,10 +359,12 @@ export function setupAutoUpdater() {
 
   // Set the feed URL for GitHub releases
   const feedConfig = {
-    provider: 'github' as const,
-    owner: 'aaif-goose',
-    repo: 'goose',
-    releaseType: 'release' as const,
+    ...(brandUpdateFeed ?? {
+      provider: 'github' as const,
+      owner: 'aaif-goose',
+      repo: 'goose',
+      releaseType: 'release' as const,
+    }),
     // The installer manifest has its own name (scripts/generate-windows-update-manifest.js) so
     // ZIP copies, which request latest.yml, are never moved onto the installer.
     ...(isInstallerManaged(app.getPath('exe')) ? { channel: 'installer' } : {}),
