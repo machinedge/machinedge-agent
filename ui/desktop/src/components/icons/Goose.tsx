@@ -1,4 +1,9 @@
 export function Goose({ className = '' }) {
+  if (process.env.GOOSE_BRAND_LOGO) {
+    return (
+      <img src={process.env.GOOSE_BRAND_LOGO} alt="" className={`${className} object-contain`} />
+    );
+  }
   return (
     <svg
       width="24"

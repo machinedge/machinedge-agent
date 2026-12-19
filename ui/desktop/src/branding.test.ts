@@ -1,8 +1,8 @@
-import { mkdtempSync, writeFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { loadBranding } from '../branding';
+import { loadBranding, logoDataUrl, messageOverrides } from '../branding';
 
 function brandingFile(contents: object): { dir: string; file: string } {
   const dir = mkdtempSync(join(tmpdir(), 'branding-'));
@@ -46,5 +46,28 @@ describe('loadBranding', () => {
   it('rejects an invalid protocol', () => {
     const { file } = brandingFile({ protocol: 'Fly Wheel' });
     expect(() => loadBranding(file)).toThrow(/protocol/);
+  });
+
+  it('rejects a logo that is not png or svg', () => {
+    const { file } = brandingFile({ logo: 'logo.jpg' });
+    expect(() => loadBranding(file)).toThrow(/logo/);
+  });
+
+  it('inlines the logo and reads message overrides per locale', () => {
+    const { dir, file } = brandingFile({ logo: 'logo.svg', messagesDir: 'messages' });
+    writeFileSync(join(dir, 'logo.svg'), '<svg/>');
+    mkdirSync(join(dir, 'messages'));
+    writeFileSync(join(dir, 'messages', 'en.json'), JSON.stringify({ 'a.title': 'Hi' }));
+    writeFileSync(join(dir, 'messages', 'notes.txt'), 'ignored');
+    const branding = loadBranding(file);
+    expect(logoDataUrl(branding)).toBe(
+      `data:image/svg+xml;base64,${Buffer.from('<svg/>').toString('base64')}`
+    );
+    expect(messageOverrides(branding)).toEqual({ en: { 'a.title': 'Hi' } });
+  });
+
+  it('has no logo or overrides by default', () => {
+    expect(logoDataUrl(loadBranding(undefined))).toBe('');
+    expect(messageOverrides(loadBranding(undefined))).toEqual({});
   });
 });

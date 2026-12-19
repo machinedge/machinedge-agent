@@ -2,7 +2,7 @@ import { defineConfig, searchForWorkspaceRoot } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'fs';
 import { dirname } from 'path';
-import { branding } from './branding';
+import { branding, logoDataUrl, messageOverrides } from './branding';
 
 const BRAND_STYLESHEET_ID = 'virtual:brand.css';
 
@@ -14,6 +14,8 @@ export default defineConfig({
     'process.env.GOOSE_BRAND_THEME': JSON.stringify(
       branding.themeFile ? readFileSync(branding.themeFile, 'utf8') : ''
     ),
+    'process.env.GOOSE_BRAND_LOGO': JSON.stringify(logoDataUrl(branding)),
+    'process.env.GOOSE_BRAND_MESSAGES': JSON.stringify(JSON.stringify(messageOverrides(branding))),
   },
 
   plugins: [

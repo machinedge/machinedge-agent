@@ -1,5 +1,5 @@
-import { readFileSync } from 'fs';
-import { basename, dirname, resolve } from 'path';
+import { readdirSync, readFileSync } from 'fs';
+import { basename, dirname, extname, join, resolve } from 'path';
 
 export interface Branding {
   productName: string;
@@ -12,6 +12,8 @@ export interface Branding {
   themeFile: string | null;
   stylesheet: string | null;
   noticesDir: string | null;
+  logo: string | null;
+  messagesDir: string | null;
   isolateData: boolean;
 }
 
@@ -26,10 +28,21 @@ const defaults: Branding = {
   themeFile: null,
   stylesheet: null,
   noticesDir: null,
+  logo: null,
+  messagesDir: null,
   isolateData: false,
 };
 
-const pathKeys = ['imagesDir', 'themeFile', 'stylesheet', 'noticesDir'] as const;
+const pathKeys = [
+  'imagesDir',
+  'themeFile',
+  'stylesheet',
+  'noticesDir',
+  'logo',
+  'messagesDir',
+] as const;
+
+const logoTypes: Record<string, string> = { '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 export function loadBranding(file: string | undefined): Branding {
   if (!file) return defaults;
@@ -51,7 +64,29 @@ export function loadBranding(file: string | undefined): Branding {
   if (!/^[a-z][a-z0-9+.-]*$/.test(branding.protocol)) {
     throw new Error(`${file}: protocol must be a lowercase URL scheme`);
   }
+  if (branding.logo && !logoTypes[extname(branding.logo)]) {
+    throw new Error(`${file}: logo must be a .png or .svg file`);
+  }
   return branding;
+}
+
+export function logoDataUrl({ logo }: Branding): string {
+  if (!logo) return '';
+  return `data:${logoTypes[extname(logo)]};base64,${readFileSync(logo).toString('base64')}`;
+}
+
+export function messageOverrides({
+  messagesDir,
+}: Branding): Record<string, Record<string, string>> {
+  if (!messagesDir) return {};
+  return Object.fromEntries(
+    readdirSync(messagesDir)
+      .filter((name) => name.endsWith('.json'))
+      .map((name) => [
+        basename(name, '.json'),
+        JSON.parse(readFileSync(join(messagesDir, name), 'utf8')),
+      ])
+  );
 }
 
 export const branding = loadBranding(process.env.GOOSE_DESKTOP_BRANDING);
