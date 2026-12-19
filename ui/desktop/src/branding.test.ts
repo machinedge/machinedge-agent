@@ -70,16 +70,4 @@ describe('loadBranding', () => {
     expect(logoDataUrl(loadBranding(undefined))).toBe('');
     expect(messageOverrides(loadBranding(undefined))).toEqual({});
   });
-
-  it('accepts analytics off or a full target, and rejects a partial one', () => {
-    expect(loadBranding(brandingFile({ analytics: 'off' }).file).analytics).toBe('off');
-    const target = { apiKey: 'phc_x', captureUrl: 'https://us.i.posthog.com/capture/' };
-    expect(loadBranding(brandingFile({ analytics: target }).file).analytics).toEqual(target);
-    expect(() => loadBranding(brandingFile({ analytics: { apiKey: 'phc_x' } }).file)).toThrow(
-      /analytics/
-    );
-    expect(() =>
-      loadBranding(brandingFile({ analytics: { apiKey: 'k', captureUrl: 'http://x/' } }).file)
-    ).toThrow(/analytics/);
-  });
 });

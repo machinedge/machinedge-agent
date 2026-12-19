@@ -75,15 +75,6 @@ if (process.env.GOOSE_ISOLATE_DATA === 'true') {
   process.env.GOOSE_PATH_ROOT ||= path.join(app.getPath('userData'), 'engine');
   process.env.GOOSE_KEYRING_SERVICE ||= PRODUCT_NAME;
 }
-const brandAnalytics = process.env.GOOSE_BRAND_ANALYTICS
-  ? JSON.parse(process.env.GOOSE_BRAND_ANALYTICS)
-  : null;
-if (brandAnalytics === 'off') {
-  process.env.GOOSE_TELEMETRY_OFF = '1';
-} else if (brandAnalytics) {
-  process.env.GOOSE_POSTHOG_API_KEY = brandAnalytics.apiKey;
-  process.env.GOOSE_POSTHOG_CAPTURE_URL = brandAnalytics.captureUrl;
-}
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
 
