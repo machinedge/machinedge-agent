@@ -70,4 +70,15 @@ describe('loadBranding', () => {
     expect(logoDataUrl(loadBranding(undefined))).toBe('');
     expect(messageOverrides(loadBranding(undefined))).toEqual({});
   });
+
+  it('requires an http(s) otlpEndpoint and isolated data', () => {
+    const ok = { otlpEndpoint: 'http://localhost:4318', isolateData: true };
+    expect(loadBranding(brandingFile(ok).file).otlpEndpoint).toBe('http://localhost:4318');
+    expect(() => loadBranding(brandingFile({ ...ok, otlpEndpoint: 'localhost' }).file)).toThrow(
+      /otlpEndpoint/
+    );
+    expect(() => loadBranding(brandingFile({ ...ok, isolateData: false }).file)).toThrow(
+      /isolateData/
+    );
+  });
 });

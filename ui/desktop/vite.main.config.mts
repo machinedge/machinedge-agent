@@ -10,6 +10,7 @@ export default defineConfig({
       process.env.GOOSE_BUNDLE_NAME || branding.productName
     ),
     'process.env.GOOSE_PROTOCOL': JSON.stringify(branding.protocol),
+    'process.env.GOOSE_BRAND_OTLP_ENDPOINT': JSON.stringify(branding.otlpEndpoint ?? ''),
     'process.env.GOOSE_ISOLATE_DATA': JSON.stringify(branding.isolateData ? 'true' : ''),
     'process.env.GOOSE_DISABLE_UPDATES': JSON.stringify(process.env.GOOSE_DISABLE_UPDATES ?? ''),
   },

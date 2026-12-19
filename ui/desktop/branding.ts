@@ -15,6 +15,7 @@ export interface Branding {
   logo: string | null;
   messagesDir: string | null;
   isolateData: boolean;
+  otlpEndpoint: string | null;
 }
 
 const defaults: Branding = {
@@ -31,6 +32,7 @@ const defaults: Branding = {
   logo: null,
   messagesDir: null,
   isolateData: false,
+  otlpEndpoint: null,
 };
 
 const pathKeys = [
@@ -63,6 +65,12 @@ export function loadBranding(file: string | undefined): Branding {
   }
   if (!/^[a-z][a-z0-9+.-]*$/.test(branding.protocol)) {
     throw new Error(`${file}: protocol must be a lowercase URL scheme`);
+  }
+  if (branding.otlpEndpoint && !/^https?:\/\//.test(branding.otlpEndpoint)) {
+    throw new Error(`${file}: otlpEndpoint must be an http(s) URL`);
+  }
+  if (branding.otlpEndpoint && !branding.isolateData) {
+    throw new Error(`${file}: otlpEndpoint requires isolateData`);
   }
   if (branding.logo && !logoTypes[extname(branding.logo)]) {
     throw new Error(`${file}: logo must be a .png or .svg file`);
