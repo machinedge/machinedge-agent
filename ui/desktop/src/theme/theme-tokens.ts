@@ -267,8 +267,28 @@ const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
 // ---------------------------------------------------------------------------
 // Merged token maps — used by applyThemeTokens() and buildMcpHostStyles()
 // ---------------------------------------------------------------------------
-export const lightTokens: ThemeTokens = { ...baseTokens, ...lightColorTokens };
-export const darkTokens: ThemeTokens = { ...baseTokens, ...darkColorTokens };
+interface BrandTheme {
+  base?: Partial<Pick<ThemeTokens, BaseTokenKey>>;
+  light?: Partial<ColorTokens>;
+  dark?: Partial<ColorTokens>;
+}
+
+const brandTheme: BrandTheme = process.env.GOOSE_BRAND_THEME
+  ? JSON.parse(process.env.GOOSE_BRAND_THEME)
+  : {};
+
+export const lightTokens: ThemeTokens = {
+  ...baseTokens,
+  ...brandTheme.base,
+  ...lightColorTokens,
+  ...brandTheme.light,
+};
+export const darkTokens: ThemeTokens = {
+  ...baseTokens,
+  ...brandTheme.base,
+  ...darkColorTokens,
+  ...brandTheme.dark,
+};
 export const auraTokens: ThemeTokens = { ...baseTokens, ...auraFontTokens, ...auraColorTokens };
 
 // ---------------------------------------------------------------------------
@@ -349,7 +369,7 @@ export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles 
       variables[key] = tokens[key];
     }
   }
-  return { variables, css: { fonts: HOST_FONT_CSS } };
+  return { variables, css: { fonts: process.env.GOOSE_BRAND_THEME ? '' : HOST_FONT_CSS } };
 }
 
 /**

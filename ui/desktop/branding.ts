@@ -9,6 +9,9 @@ export interface Branding {
   homepage: string;
   flatpakId: string;
   imagesDir: string;
+  themeFile: string | null;
+  stylesheet: string | null;
+  noticesDir: string | null;
 }
 
 const defaults: Branding = {
@@ -19,7 +22,12 @@ const defaults: Branding = {
   homepage: 'https://goose-docs.ai/',
   flatpakId: 'io.github.block.Goose',
   imagesDir: resolve(__dirname, 'src/images'),
+  themeFile: null,
+  stylesheet: null,
+  noticesDir: null,
 };
+
+const pathKeys = ['imagesDir', 'themeFile', 'stylesheet', 'noticesDir'] as const;
 
 export function loadBranding(file: string | undefined): Branding {
   if (!file) return defaults;
@@ -31,8 +39,9 @@ export function loadBranding(file: string | undefined): Branding {
   }
 
   const branding = { ...defaults, ...overrides };
-  if (overrides.imagesDir) {
-    branding.imagesDir = resolve(dirname(file), overrides.imagesDir);
+  for (const key of pathKeys) {
+    const value = overrides[key];
+    if (value) branding[key] = resolve(dirname(file), value);
   }
   if (basename(branding.imagesDir) !== 'images') {
     throw new Error(`${file}: imagesDir must be a folder named "images"`);

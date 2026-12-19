@@ -40,6 +40,8 @@ declare module '*.mp4' {
   export default value;
 }
 
+declare module 'virtual:brand.css';
+
 declare module '*.md?raw' {
   const value: string;
   export default value;

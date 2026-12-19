@@ -9,7 +9,12 @@ let cfg = {
   asar: true,
   name: branding.productName,
   appBundleId: branding.appBundleId,
-  extraResource: ['src/bin', branding.imagesDir, 'src/app-update.yml'],
+  extraResource: [
+    'src/bin',
+    branding.imagesDir,
+    'src/app-update.yml',
+    ...(branding.noticesDir ? [branding.noticesDir] : []),
+  ],
   icon: join(branding.imagesDir, 'icon'),
   // Windows specific configuration
   win32: {
