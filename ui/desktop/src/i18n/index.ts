@@ -12,6 +12,7 @@
  */
 
 import type { MessageDescriptor } from 'react-intl';
+import { brandMessages } from '../brandAssets';
 
 // Re-export react-intl utilities that components use directly
 export { useIntl } from 'react-intl';
@@ -126,11 +127,15 @@ export const currentLocale = resolvedLocale.locale;
 /** Base language for loading message catalogs (e.g. "en"). */
 export const currentMessageLocale = resolvedLocale.messageLocale;
 
+export async function loadMessages(locale: string): Promise<Record<string, string>> {
+  return { ...(await loadCatalog(locale)), ...brandMessages[locale] };
+}
+
 /**
  * Load compiled messages for a given locale.
  * Returns an empty object for English (react-intl uses defaultMessage as fallback).
  */
-export async function loadMessages(locale: string): Promise<Record<string, string>> {
+async function loadCatalog(locale: string): Promise<Record<string, string>> {
   if (locale === 'en') {
     // English strings live in source code as defaultMessage — no catalog needed.
     return {};

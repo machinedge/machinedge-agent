@@ -252,4 +252,13 @@ describe('loadMessages', () => {
     expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('No message catalog found'));
     warnSpy.mockRestore();
   });
+
+  it('applies branded overrides on top of the catalog', async () => {
+    vi.resetModules();
+    vi.doMock('../brandAssets', () => ({ brandMessages: { en: { 'a.title': 'Hi' } } }));
+    const { loadMessages } = await import('./index');
+    expect(await loadMessages('en')).toEqual({ 'a.title': 'Hi' });
+    expect(await loadMessages('xx')).toEqual({});
+    vi.doUnmock('../brandAssets');
+  });
 });

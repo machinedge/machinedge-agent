@@ -1,6 +1,7 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 const { resolve } = require('path');
+const { brand } = require('./brand');
 
 const isLinuxVulkanBuild = process.env.GOOSE_DESKTOP_LINUX_VARIANT === 'vulkan';
 
@@ -57,7 +58,7 @@ if (process.env.APPLE_TEAM_ID) {
   };
 }
 
-module.exports = {
+const config = {
   packagerConfig: cfg,
   rebuildConfig: {},
   hooks: {
@@ -214,3 +215,5 @@ module.exports = {
     }),
   ],
 };
+
+module.exports = brand.forge?.(config) ?? config;

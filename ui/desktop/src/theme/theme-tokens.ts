@@ -13,6 +13,7 @@
  *  1. Goose desktop — applied to :root per resolved theme.
  *  2. MCP apps — encoded as light-dark() in hostContext.styles.variables.
  */
+import { brandTheme } from '../brandAssets';
 import type {
   McpUiHostStyles,
   McpUiStyleVariableKey,
@@ -267,8 +268,18 @@ const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
 // ---------------------------------------------------------------------------
 // Merged token maps — used by applyThemeTokens() and buildMcpHostStyles()
 // ---------------------------------------------------------------------------
-export const lightTokens: ThemeTokens = { ...baseTokens, ...lightColorTokens };
-export const darkTokens: ThemeTokens = { ...baseTokens, ...darkColorTokens };
+export const lightTokens: ThemeTokens = {
+  ...baseTokens,
+  ...brandTheme.base,
+  ...lightColorTokens,
+  ...brandTheme.light,
+};
+export const darkTokens: ThemeTokens = {
+  ...baseTokens,
+  ...brandTheme.base,
+  ...darkColorTokens,
+  ...brandTheme.dark,
+};
 export const auraTokens: ThemeTokens = { ...baseTokens, ...auraFontTokens, ...auraColorTokens };
 
 // ---------------------------------------------------------------------------
@@ -349,7 +360,7 @@ export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles 
       variables[key] = tokens[key];
     }
   }
-  return { variables, css: { fonts: HOST_FONT_CSS } };
+  return { variables, css: { fonts: brandTheme.base ? '' : HOST_FONT_CSS } };
 }
 
 /**

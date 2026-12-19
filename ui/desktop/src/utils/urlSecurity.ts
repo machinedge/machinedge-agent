@@ -1,3 +1,5 @@
+import { PROTOCOL } from '../protocol';
+
 // URL protocol constants and security utilities
 
 // Protocols for web content only (HTTP requests, browser URLs, server connections)
@@ -63,7 +65,7 @@ export const SAFE_PROTOCOLS = [
   'googlechrome:',
   'firefox:',
   'safari:',
-  'goose:',
+  `${PROTOCOL}:`,
 ];
 
 export type OpenExternalUrlResult = 'opened' | 'blocked' | 'cancelled';

@@ -1,4 +1,9 @@
+import { brandLogo } from '../../brandAssets';
+
 export function Goose({ className = '' }) {
+  if (brandLogo) {
+    return <img src={brandLogo} alt="" className={`${className} object-contain`} />;
+  }
   return (
     <svg
       width="24"

@@ -1,6 +1,7 @@
 import type { ExtensionConfig } from '../../../types/extensions';
 import { toastService } from '../../../toasts';
 import { DEFAULT_EXTENSION_TIMEOUT } from './utils';
+import { PROTOCOL } from '../../../protocol';
 
 /**
  * Build an extension config for stdio from the deeplink URL
@@ -104,10 +105,10 @@ export async function addExtensionFromDeepLink(
 ) {
   const parsedUrl = new URL(url);
 
-  if (parsedUrl.protocol !== 'goose:') {
+  if (parsedUrl.protocol !== `${PROTOCOL}:`) {
     toastService.handleError(
       'Invalid Protocol',
-      'Failed to install extension: Invalid protocol: URL must use the goose:// scheme',
+      `Failed to install extension: Invalid protocol: URL must use the ${PROTOCOL}:// scheme`,
       { shouldThrow: true }
     );
   }

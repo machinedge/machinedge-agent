@@ -1,11 +1,13 @@
-import { defineConfig } from 'vite';
+import * as vite from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { brand } from './brand';
 
 // https://vitejs.dev/config
-export default defineConfig({
+const config = vite.defineConfig({
   define: {
     'process.env.GOOSE_TUNNEL': JSON.stringify(process.env.GOOSE_TUNNEL !== 'no' && process.env.GOOSE_TUNNEL !== 'none'),
     'process.env.GOOSE_DISABLE_UPDATES': JSON.stringify(process.env.GOOSE_DISABLE_UPDATES ?? ''),
+    'process.env.GOOSE_PROTOCOL': JSON.stringify(process.env.GOOSE_PROTOCOL || 'goose'),
   },
 
   plugins: [tailwindcss()],
@@ -22,3 +24,5 @@ export default defineConfig({
     target: 'esnext'
   },
 });
+
+export default vite.mergeConfig(config, brand.viteRenderer?.(vite) ?? {});

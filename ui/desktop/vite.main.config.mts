@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite';
+import * as vite from 'vite';
+import { brand } from './brand';
 
 // https://vitejs.dev/config
-export default defineConfig({
+const config = vite.defineConfig({
   define: {
     'process.env.GITHUB_OWNER': JSON.stringify(process.env.GITHUB_OWNER || 'aaif-goose'),
     'process.env.GITHUB_REPO': JSON.stringify(process.env.GITHUB_REPO || 'goose'),
@@ -9,3 +10,5 @@ export default defineConfig({
     'process.env.GOOSE_DISABLE_UPDATES': JSON.stringify(process.env.GOOSE_DISABLE_UPDATES ?? ''),
   },
 });
+
+export default vite.mergeConfig(config, brand.viteMain?.(vite) ?? {});
