@@ -15,6 +15,7 @@ export interface Branding {
   logo: string | null;
   messagesDir: string | null;
   isolateData: boolean;
+  analytics: { apiKey: string; captureUrl: string } | 'off' | null;
 }
 
 const defaults: Branding = {
@@ -31,6 +32,7 @@ const defaults: Branding = {
   logo: null,
   messagesDir: null,
   isolateData: false,
+  analytics: null,
 };
 
 const pathKeys = [
@@ -63,6 +65,14 @@ export function loadBranding(file: string | undefined): Branding {
   }
   if (!/^[a-z][a-z0-9+.-]*$/.test(branding.protocol)) {
     throw new Error(`${file}: protocol must be a lowercase URL scheme`);
+  }
+  const { analytics } = branding;
+  if (
+    analytics !== null &&
+    analytics !== 'off' &&
+    !(analytics.apiKey && analytics.captureUrl?.startsWith('https://'))
+  ) {
+    throw new Error(`${file}: analytics must be null, "off", or an apiKey and https captureUrl`);
   }
   if (branding.logo && !logoTypes[extname(branding.logo)]) {
     throw new Error(`${file}: logo must be a .png or .svg file`);

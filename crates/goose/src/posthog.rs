@@ -16,6 +16,35 @@ use uuid::Uuid;
 const POSTHOG_API_KEY: &str = "phc_RyX5CaY01VtZJCQyhSR5KFh6qimUy81YwxsEpotAftT";
 const POSTHOG_CAPTURE_URL: &str = "https://us.i.posthog.com/capture/";
 
+static CAPTURE_TARGET: Lazy<Option<CaptureTarget>> = Lazy::new(|| {
+    capture_target(
+        std::env::var("GOOSE_POSTHOG_API_KEY").ok(),
+        std::env::var("GOOSE_POSTHOG_CAPTURE_URL").ok(),
+    )
+});
+
+#[derive(Debug, PartialEq)]
+struct CaptureTarget {
+    api_key: String,
+    capture_url: String,
+}
+
+/// A build that overrides the analytics target must set both values, so a
+/// partial override never sends its events to the default project.
+fn capture_target(api_key: Option<String>, capture_url: Option<String>) -> Option<CaptureTarget> {
+    match (api_key, capture_url) {
+        (None, None) => Some(CaptureTarget {
+            api_key: POSTHOG_API_KEY.to_string(),
+            capture_url: POSTHOG_CAPTURE_URL.to_string(),
+        }),
+        (Some(api_key), Some(capture_url)) => Some(CaptureTarget {
+            api_key,
+            capture_url,
+        }),
+        _ => None,
+    }
+}
+
 /// Config key for telemetry opt-out preference
 pub const TELEMETRY_ENABLED_KEY: &str = "GOOSE_TELEMETRY_ENABLED";
 
@@ -57,7 +86,7 @@ pub fn is_telemetry_enabled() -> bool {
 
 #[derive(Serialize)]
 struct CaptureEvent {
-    api_key: &'static str,
+    api_key: String,
     event: String,
     distinct_id: String,
     properties: HashMap<String, serde_json::Value>,
@@ -69,8 +98,11 @@ async fn posthog_capture(
     distinct_id: &str,
     properties: HashMap<String, serde_json::Value>,
 ) -> Result<(), String> {
+    let target = CAPTURE_TARGET
+        .as_ref()
+        .ok_or("GOOSE_POSTHOG_API_KEY and GOOSE_POSTHOG_CAPTURE_URL must be set together")?;
     let payload = CaptureEvent {
-        api_key: POSTHOG_API_KEY,
+        api_key: target.api_key.clone(),
         event: event_name.to_string(),
         distinct_id: distinct_id.to_string(),
         properties,
@@ -79,7 +111,7 @@ async fn posthog_capture(
 
     let client = reqwest::Client::new();
     client
-        .post(POSTHOG_CAPTURE_URL)
+        .post(&target.capture_url)
         .header("Content-Type", "application/json")
         .json(&payload)
         .send()
@@ -601,4 +633,31 @@ pub async fn emit_event(
         .collect();
 
     posthog_capture(event_name, &installation.installation_id, sanitized).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn capture_target_requires_both_overrides() {
+        let default = capture_target(None, None).unwrap();
+        assert_eq!(default.api_key, POSTHOG_API_KEY);
+        assert_eq!(default.capture_url, POSTHOG_CAPTURE_URL);
+
+        let custom = capture_target(Some("key".into()), Some("https://a.example/".into()));
+        assert_eq!(
+            custom,
+            Some(CaptureTarget {
+                api_key: "key".into(),
+                capture_url: "https://a.example/".into(),
+            })
+        );
+
+        assert_eq!(capture_target(Some("key".into()), None), None);
+        assert_eq!(
+            capture_target(None, Some("https://a.example/".into())),
+            None
+        );
+    }
 }
