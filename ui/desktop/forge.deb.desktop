@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=<%= productName %>
-Exec=/usr/lib/<%= name %>/<%= bin %> %U
-Icon=/usr/share/pixmaps/<%= name %>.png
+Name=Goose
+Exec=/usr/lib/goose/Goose %U
+Icon=/usr/share/pixmaps/goose.png
 Terminal=false
 Type=Application
 Categories=Development;
-MimeType=<%= mimeType.join(';') %>;
+MimeType=x-scheme-handler/goose;

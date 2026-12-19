@@ -66,27 +66,11 @@ import {
   readSelectedRecipe,
 } from './desktopFileAccess';
 import { getWindowIconFilename } from './utils/windowIcon';
-import { brandTelemetryEnv } from './utils/brandTelemetry';
+import { applyBrandMain } from './brandMain';
 
 const PRODUCT_NAME = process.env.GOOSE_BUNDLE_NAME || 'Goose';
 const PROTOCOL = process.env.GOOSE_PROTOCOL || 'goose';
-app.setName(PRODUCT_NAME);
-app.setPath('userData', path.join(app.getPath('appData'), PRODUCT_NAME));
-if (process.env.GOOSE_ISOLATE_DATA === 'true') {
-  process.env.GOOSE_PATH_ROOT ||= path.join(app.getPath('userData'), 'engine');
-  process.env.GOOSE_KEYRING_SERVICE ||= PRODUCT_NAME;
-}
-if (process.env.GOOSE_BRAND_OTLP_ENDPOINT && process.env.GOOSE_PATH_ROOT) {
-  const engineConfig = path.join(process.env.GOOSE_PATH_ROOT, 'config', 'config.yaml');
-  Object.assign(
-    process.env,
-    brandTelemetryEnv(
-      process.env.GOOSE_BRAND_OTLP_ENDPOINT,
-      PRODUCT_NAME,
-      fsSync.existsSync(engineConfig) ? fsSync.readFileSync(engineConfig, 'utf8') : null
-    )
-  );
-}
+applyBrandMain(app);
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
 

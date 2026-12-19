@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-async function loadTokens(brandTheme?: object) {
+async function loadTokens(brandTheme = {}) {
   vi.resetModules();
-  vi.stubEnv('GOOSE_BRAND_THEME', brandTheme ? JSON.stringify(brandTheme) : '');
+  vi.doMock('../brandAssets', () => ({ brandTheme }));
   return import('./theme-tokens');
 }
 
 describe('theme tokens', () => {
-  afterEach(() => vi.unstubAllEnvs());
+  afterEach(() => vi.doUnmock('../brandAssets'));
 
   it('keeps goose values and host fonts without a brand theme', async () => {
     const { lightTokens, darkTokens, buildMcpHostStyles } = await loadTokens();

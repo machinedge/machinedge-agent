@@ -8,7 +8,7 @@ This repository is MachinEdge's fork of goose, the base of **Flywheel by MACHINE
 
 In short:
 
-- Generic improvements go in this repo, written to upstream standards; we are not contributing them upstream for now. MachinEdge-specific code goes in `ee/`. Keep edits to upstream files small.
+- Change this repo as little as possible: only small, default-off hooks and generic fixes, written to upstream standards (we are not contributing them upstream for now). Any significant logic lives in `ee/`, with its own unit and integration tests, so we can adapt to upstream changes easily.
 - Honor the Apache-2.0 license and the community's process; never circumvent them for convenience.
 - Work is planned as GitHub issues grouped into demonstration-based milestones. Each issue covers design, implementation, validation, build, test and a demo.
 - Build only what the next demo needs. Never defer security, privacy, PII/PHI, legal, ethical or moral concerns.

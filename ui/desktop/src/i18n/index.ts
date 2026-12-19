@@ -12,6 +12,7 @@
  */
 
 import type { MessageDescriptor } from 'react-intl';
+import { brandMessages } from '../brandAssets';
 
 // Re-export react-intl utilities that components use directly
 export { useIntl } from 'react-intl';
@@ -125,10 +126,6 @@ const resolvedLocale = getLocale();
 export const currentLocale = resolvedLocale.locale;
 /** Base language for loading message catalogs (e.g. "en"). */
 export const currentMessageLocale = resolvedLocale.messageLocale;
-
-const brandMessages: Record<string, Record<string, string>> = JSON.parse(
-  process.env.GOOSE_BRAND_MESSAGES || '{}'
-);
 
 export async function loadMessages(locale: string): Promise<Record<string, string>> {
   return { ...(await loadCatalog(locale)), ...brandMessages[locale] };
