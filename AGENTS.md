@@ -2,6 +2,18 @@
 
 goose is an AI agent framework in Rust with CLI and Electron desktop interfaces.
 
+## MachinEdge Fork
+
+This repository is MachinEdge's fork of goose, the base of **Flywheel by MACHINEDGE**. Fork-specific instructions live in [`ee/AGENTS.md`](ee/AGENTS.md), a private submodule; read it before doing MachinEdge work. If `ee/` is empty, you lack access: follow the upstream rules below.
+
+In short:
+
+- Generic improvements go in this repo, written to be offered upstream. MachinEdge-specific code goes in `ee/`. Keep edits to upstream files small.
+- Honor the Apache-2.0 license and the community's process; never circumvent them for convenience.
+- Work is planned as GitHub issues grouped into demonstration-based milestones. Each issue covers design, implementation, validation, build, test and a demo.
+- Build only what the next demo needs. Never defer security, privacy, PII/PHI, legal, ethical or moral concerns.
+- The Contribution Workflow below applies to pull requests sent upstream to `aaif-goose/goose`.
+
 ## Contribution Workflow
 
 The issue is the source of truth for work intended for an upstream pull request. Track issue status on the [Goose Issues board](https://github.com/orgs/aaif-goose/projects/1).
