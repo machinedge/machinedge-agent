@@ -1,16 +1,19 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
-const { resolve } = require('path');
+const { join, resolve } = require('path');
+const { branding } = require('./branding');
 
 const isLinuxVulkanBuild = process.env.GOOSE_DESKTOP_LINUX_VARIANT === 'vulkan';
 
 let cfg = {
   asar: true,
-  extraResource: ['src/bin', 'src/images', 'src/app-update.yml'],
-  icon: 'src/images/icon',
+  name: branding.productName,
+  appBundleId: branding.appBundleId,
+  extraResource: ['src/bin', branding.imagesDir, 'src/app-update.yml'],
+  icon: join(branding.imagesDir, 'icon'),
   // Windows specific configuration
   win32: {
-    icon: 'src/images/icon.ico',
+    icon: join(branding.imagesDir, 'icon.ico'),
     certificateFile: process.env.WINDOWS_CERTIFICATE_FILE,
     signingRole: process.env.WINDOW_SIGNING_ROLE,
     rfc3161TimeStampServer: 'http://timestamp.digicert.com',
@@ -19,8 +22,8 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'GooseProtocol',
-      schemes: ['goose'],
+      name: `${branding.productName}Protocol`,
+      schemes: [branding.protocol],
     },
   ],
   // macOS Info.plist extensions for drag-and-drop support
@@ -35,10 +38,8 @@ let cfg = {
       },
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
-    NSMicrophoneUsageDescription:
-      'Goose needs access to your microphone for voice dictation.',
-    NSAppleEventsUsageDescription:
-      'Goose needs access to send Apple Events to control other apps on your behalf.',
+    NSMicrophoneUsageDescription: `${branding.productName} needs access to your microphone for voice dictation.`,
+    NSAppleEventsUsageDescription: `${branding.productName} needs access to send Apple Events to control other apps on your behalf.`,
   },
 };
 
@@ -88,21 +89,23 @@ module.exports = {
       config: {
         arch: process.env.ELECTRON_ARCH === 'x64' ? ['x64'] : ['arm64'],
         options: {
-          icon: 'src/images/icon.ico',
+          icon: join(branding.imagesDir, 'icon.ico'),
         },
       },
     },
     {
       name: '@electron-forge/maker-deb',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
+        name: branding.productName,
+        productName: branding.productName,
+        bin: branding.productName,
+        maintainer: branding.maintainer,
+        homepage: branding.homepage,
         categories: ['Development'],
+        mimeType: [`x-scheme-handler/${branding.protocol}`],
         desktopTemplate: './forge.deb.desktop',
         options: {
-          icon: 'src/images/icon.png',
+          icon: join(branding.imagesDir, 'icon.png'),
           prefix: '/opt',
           ...(isLinuxVulkanBuild ? { depends: ['libvulkan1'] } : {}),
         },
@@ -111,14 +114,16 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
+        name: branding.productName,
+        productName: branding.productName,
+        bin: branding.productName,
+        maintainer: branding.maintainer,
+        homepage: branding.homepage,
         categories: ['Development'],
+        mimeType: [`x-scheme-handler/${branding.protocol}`],
         desktopTemplate: './forge.rpm.desktop',
         options: {
-          icon: 'src/images/icon.png',
+          icon: join(branding.imagesDir, 'icon.png'),
           prefix: '/opt',
           ...(isLinuxVulkanBuild ? { requires: ['vulkan-loader'] } : {}),
         },
@@ -128,17 +133,17 @@ module.exports = {
       name: '@electron-forge/maker-flatpak',
       config: {
         options: {
-          id: 'io.github.block.Goose', // NOTE: kept for backwards compat with existing installs
+          id: branding.flatpakId,
           categories: ['Development'],
-          mimeType: ['x-scheme-handler/goose'],
+          mimeType: [`x-scheme-handler/${branding.protocol}`],
           icon: {
-            scalable: 'src/images/icon.svg',
-            '512x512': 'src/images/icon-512.png',
+            scalable: join(branding.imagesDir, 'icon.svg'),
+            '512x512': join(branding.imagesDir, 'icon-512.png'),
           },
-          homepage: 'https://goose-docs.ai/',
+          homepage: branding.homepage,
           runtimeVersion: '25.08',
           baseVersion: '25.08',
-          bin: 'Goose',
+          bin: branding.productName,
           modules: [
             {
               name: 'libbz2-shim',

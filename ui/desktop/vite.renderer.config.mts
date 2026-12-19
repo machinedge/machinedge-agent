@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { branding } from './branding';
 
 // https://vitejs.dev/config
 export default defineConfig({
@@ -8,7 +9,14 @@ export default defineConfig({
     'process.env.GOOSE_DISABLE_UPDATES': JSON.stringify(process.env.GOOSE_DISABLE_UPDATES ?? ''),
   },
 
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    {
+      name: 'goose-branding-title',
+      transformIndexHtml: (html) =>
+        html.replace('<title>Goose</title>', `<title>${branding.productName}</title>`),
+    },
+  ],
 
   // Vite caches a copy of @aaif/goose-acp-client and doesn't notice when we rebuild it
   // locally, so it serves stale code until you clear node_modules/.vite by hand.
