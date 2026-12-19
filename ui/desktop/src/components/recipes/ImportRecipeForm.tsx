@@ -11,6 +11,7 @@ import { getRecipeJsonSchema } from '../../recipe/validation';
 import { saveRecipe } from '../../recipe/recipe_management';
 import { errorMessage } from '../../utils/conversionUtils';
 import { defineMessages, useIntl } from '../../i18n';
+import { PROTOCOL } from '../../protocol';
 
 const i18n = defineMessages({
   importRecipeTitle: {
@@ -85,8 +86,8 @@ const importRecipeSchema = z
     deeplink: z
       .string()
       .refine(
-        (value) => !value || value.trim().startsWith('goose://recipe?config='),
-        'Invalid deeplink format. Expected: goose://recipe?config=...'
+        (value) => !value || value.trim().startsWith(`${PROTOCOL}://recipe?config=`),
+        `Invalid deeplink format. Expected: ${PROTOCOL}://recipe?config=...`
       ),
     recipeUploadFile: z
       .instanceof(File)

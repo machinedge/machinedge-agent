@@ -67,9 +67,9 @@ import {
 } from './desktopFileAccess';
 import { getWindowIconFilename } from './utils/windowIcon';
 import { applyBrandMain } from './brandMain';
+import { PROTOCOL } from './protocol';
 
 const PRODUCT_NAME = process.env.GOOSE_BUNDLE_NAME || 'Goose';
-const PROTOCOL = process.env.GOOSE_PROTOCOL || 'goose';
 applyBrandMain(app);
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
