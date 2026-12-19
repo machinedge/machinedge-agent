@@ -8,11 +8,11 @@ This repository is MachinEdge's fork of goose, the base of **Flywheel by MACHINE
 
 In short:
 
-- Generic improvements go in this repo, written to be offered upstream. MachinEdge-specific code goes in `ee/`. Keep edits to upstream files small.
+- Generic improvements go in this repo, written to upstream standards; we are not contributing them upstream for now. MachinEdge-specific code goes in `ee/`. Keep edits to upstream files small.
 - Honor the Apache-2.0 license and the community's process; never circumvent them for convenience.
 - Work is planned as GitHub issues grouped into demonstration-based milestones. Each issue covers design, implementation, validation, build, test and a demo.
 - Build only what the next demo needs. Never defer security, privacy, PII/PHI, legal, ethical or moral concerns.
-- The Contribution Workflow below applies to pull requests sent upstream to `aaif-goose/goose`.
+- The Contribution Workflow below applies only to pull requests sent upstream to `aaif-goose/goose`, which need the owner's go-ahead.
 
 ## Contribution Workflow
 
