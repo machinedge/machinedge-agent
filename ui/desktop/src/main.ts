@@ -71,6 +71,10 @@ const PRODUCT_NAME = process.env.GOOSE_BUNDLE_NAME || 'Goose';
 const PROTOCOL = process.env.GOOSE_PROTOCOL || 'goose';
 app.setName(PRODUCT_NAME);
 app.setPath('userData', path.join(app.getPath('appData'), PRODUCT_NAME));
+if (process.env.GOOSE_ISOLATE_DATA === 'true') {
+  process.env.GOOSE_PATH_ROOT ||= path.join(app.getPath('userData'), 'engine');
+  process.env.GOOSE_KEYRING_SERVICE ||= PRODUCT_NAME;
+}
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
 

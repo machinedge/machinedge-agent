@@ -17,6 +17,7 @@ describe('loadBranding', () => {
     expect(branding.productName).toBe('Goose');
     expect(branding.protocol).toBe('goose');
     expect(branding.imagesDir).toMatch(/src[/\\]images$/);
+    expect(branding.isolateData).toBe(false);
   });
 
   it('overrides fields and resolves imagesDir next to the branding file', () => {

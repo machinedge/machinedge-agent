@@ -12,6 +12,7 @@ export interface Branding {
   themeFile: string | null;
   stylesheet: string | null;
   noticesDir: string | null;
+  isolateData: boolean;
 }
 
 const defaults: Branding = {
@@ -25,6 +26,7 @@ const defaults: Branding = {
   themeFile: null,
   stylesheet: null,
   noticesDir: null,
+  isolateData: false,
 };
 
 const pathKeys = ['imagesDir', 'themeFile', 'stylesheet', 'noticesDir'] as const;

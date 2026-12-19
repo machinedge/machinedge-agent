@@ -246,7 +246,8 @@ impl Default for Config {
             || no_secrets_config
                 .get_param::<serde_yaml::Value>("GOOSE_DISABLE_KEYRING")
                 .is_ok_and(|v| keyring_disabled_value(&v));
-        let secrets = secret_storage(&config_dir, keyring_disabled, default_keyring_service());
+        let service = keyring_service(env::var("GOOSE_KEYRING_SERVICE").ok());
+        let secrets = secret_storage(&config_dir, keyring_disabled, &service);
         Self {
             config_paths,
             secrets,
@@ -422,6 +423,12 @@ fn default_keyring_service() -> &'static str {
 
 fn secrets_file_path_in(config_dir: &Path) -> PathBuf {
     config_dir.join("secrets.yaml")
+}
+
+fn keyring_service(service_override: Option<String>) -> String {
+    service_override
+        .filter(|service| !service.is_empty())
+        .unwrap_or_else(|| default_keyring_service().to_string())
 }
 
 #[cfg(feature = "system-keyring")]
@@ -1620,6 +1627,16 @@ mod tests {
     use super::*;
     use serial_test::serial;
     use tempfile::{NamedTempFile, TempDir};
+
+    #[test]
+    fn keyring_service_uses_non_empty_override() {
+        assert_eq!(keyring_service(None), default_keyring_service());
+        assert_eq!(
+            keyring_service(Some(String::new())),
+            default_keyring_service()
+        );
+        assert_eq!(keyring_service(Some("flywheel".into())), "flywheel");
+    }
 
     #[test]
     fn resolve_goose_mode_defaults_only_when_missing() {
