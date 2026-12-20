@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 use crate::config::paths::Paths;
 use crate::config::GooseMode;
 use crate::providers::private_file::{private_file_target_path, write_private_file};

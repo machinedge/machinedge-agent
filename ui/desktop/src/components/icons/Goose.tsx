@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { brandLogo } from '../../brandAssets';
 
 export function Goose({ className = '' }) {

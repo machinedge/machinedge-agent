@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Check } from '../../icons';

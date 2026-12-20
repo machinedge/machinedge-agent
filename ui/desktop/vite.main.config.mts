@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import * as vite from 'vite';
 import { brand } from './brand';
 

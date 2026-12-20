@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 const { resolve } = require('path');

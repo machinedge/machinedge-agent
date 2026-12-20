@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import * as vite from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { brand } from './brand';

@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { PROTOCOL } from '../protocol';
 
 // URL protocol constants and security utilities

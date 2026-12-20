@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import type { IpcMainInvokeEvent, OpenDialogOptions, OpenDialogReturnValue } from 'electron';
 import {
   app,

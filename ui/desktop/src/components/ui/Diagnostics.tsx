@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import React, { useState } from 'react';
 import { AlertTriangle, Bug, Download } from 'lucide-react';
 import { Button } from './button';

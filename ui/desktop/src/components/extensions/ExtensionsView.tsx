@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { View, ViewOptions } from '../../utils/navigationUtils';
 import ExtensionsSection from '../settings/extensions/ExtensionsSection';
 import type { ExtensionConfig } from '../../types/extensions';

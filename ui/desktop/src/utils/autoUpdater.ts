@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { autoUpdater, UpdateInfo } from 'electron-updater';
 import {
   BrowserWindow,

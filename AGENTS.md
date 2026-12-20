@@ -1,3 +1,4 @@
+<!-- Modified by MachinEdge, LLC. -->
 # AGENTS Instructions
 
 goose is an AI agent framework in Rust with CLI and Electron desktop interfaces.

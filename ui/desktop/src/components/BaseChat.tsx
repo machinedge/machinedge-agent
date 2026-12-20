@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { AppEvents } from '../constants/events';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { defineMessages, useIntl } from '../i18n';
