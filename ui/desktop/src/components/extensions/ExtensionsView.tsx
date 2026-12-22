@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { View, ViewOptions } from '../../utils/navigationUtils';
 import ExtensionsSection from '../settings/extensions/ExtensionsSection';
 import type { ExtensionConfig } from '../../types/extensions';
@@ -18,6 +19,7 @@ import { useConfig } from '../ConfigContext';
 import { SearchView } from '../conversation/SearchView';
 import { getSearchShortcutText } from '../../utils/keyboardShortcuts';
 import { defineMessages, useIntl } from '../../i18n';
+import { brandLinks } from '../../brandAssets';
 
 const i18n = defineMessages({
   heading: {
@@ -155,7 +157,7 @@ export default function ExtensionsView({
               <Button
                 className="flex items-center gap-2 justify-center"
                 variant="secondary"
-                onClick={() => window.open('https://goose-docs.ai/v1/extensions/', '_blank')}
+                onClick={() => window.open(`${brandLinks.docs}/v1/extensions/`, '_blank')}
               >
                 <GPSIcon size={12} />
                 {intl.formatMessage(i18n.browseExtensions)}

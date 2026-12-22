@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { Button } from '../../ui/button';
 import { Plus } from 'lucide-react';
@@ -16,6 +17,7 @@ import {
 
 import { activateExtensionDefault, deleteExtension, toggleExtensionDefault } from './index';
 import type { ExtensionConfig } from '../../../types/extensions';
+import { brandLinks } from '../../../brandAssets';
 
 const i18n = defineMessages({
   addCustomExtension: {
@@ -225,7 +227,7 @@ export default function ExtensionsSection({
             <Button
               className="flex items-center gap-2 justify-center"
               variant="secondary"
-              onClick={() => window.open('https://goose-docs.ai/v1/extensions/', '_blank')}
+              onClick={() => window.open(`${brandLinks.docs}/v1/extensions/`, '_blank')}
             >
               <GPSIcon size={12} />
               {intl.formatMessage(i18n.browseExtensions)}

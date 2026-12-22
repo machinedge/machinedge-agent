@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Check } from '../../icons';
@@ -11,6 +12,7 @@ import {
 } from '../../ui/dialog';
 import { errorMessage } from '../../../utils/conversionUtils';
 import { defineMessages, useIntl } from '../../../i18n';
+import { brandLinks } from '../../../brandAssets';
 
 const i18n = defineMessages({
   dialogTitle: {
@@ -104,10 +106,7 @@ const HelpText = () => {
               variant="link"
               className="text-blue-500 hover:text-blue-600 p-0 h-auto"
               onClick={() =>
-                window.open(
-                  'https://goose-docs.ai/docs/guides/using-goosehints/',
-                  '_blank'
-                )
+                window.open(`${brandLinks.docs}/docs/guides/using-goosehints/`, '_blank')
               }
             >
               {intl.formatMessage(i18n.helpTextLink)}

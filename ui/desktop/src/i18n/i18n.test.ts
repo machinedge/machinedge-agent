@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { getLocale, normalizeLocaleTag } from './index';
 import { formatClockDisplay } from '../utils/timeUtils';

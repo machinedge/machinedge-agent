@@ -1,3 +1,4 @@
+// Modified by MachinEdge, LLC.
 /**
  * Locale detection and message loading for the i18n system.
  *

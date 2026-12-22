@@ -1,6 +1,16 @@
+// Modified by MachinEdge, LLC.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const build = vi.hoisted(() => ({ updatesEnabled: true }));
+const build = vi.hoisted(() => ({
+  updatesEnabled: true,
+  feed: null as { provider: 'generic'; url: string } | null,
+}));
+
+vi.mock('../brandMain', () => ({
+  get brandUpdateFeed() {
+    return build.feed;
+  },
+}));
 
 vi.mock('../updates', () => ({
   get UPDATES_ENABLED() {
@@ -75,6 +85,17 @@ describe('default build', () => {
     vi.clearAllMocks();
     vi.useFakeTimers();
     build.updatesEnabled = true;
+    build.feed = null;
+  });
+
+  it('reads goose releases on GitHub', async () => {
+    const { autoUpdater, setupAutoUpdater } = await loadUpdater();
+
+    setupAutoUpdater();
+
+    expect(autoUpdater.setFeedURL).toHaveBeenCalledWith(
+      expect.objectContaining({ provider: 'github', owner: 'aaif-goose', repo: 'goose' })
+    );
   });
 
   it('registers the manual check and download handlers', async () => {
@@ -93,5 +114,39 @@ describe('default build', () => {
     vi.runOnlyPendingTimers();
 
     expect(autoUpdater.checkForUpdates).toHaveBeenCalled();
+  });
+});
+
+describe('build with a brand update feed', () => {
+  const feed = { provider: 'generic' as const, url: 'https://updates.example.com/desktop/' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.useFakeTimers();
+    build.updatesEnabled = true;
+    build.feed = feed;
+  });
+
+  it('reads only the brand feed', async () => {
+    const { autoUpdater, setupAutoUpdater } = await loadUpdater();
+
+    setupAutoUpdater();
+
+    expect(autoUpdater.setFeedURL).toHaveBeenCalledWith(feed);
+  });
+
+  it('never falls back to goose releases on GitHub', async () => {
+    const { autoUpdater, ipcMain, registerUpdateIpcHandlers } = await loadUpdater();
+    const { githubUpdater } = await import('./githubUpdater');
+    Object.assign(autoUpdater, { currentVersion: { version: '1.0.0' } });
+    vi.mocked(autoUpdater.checkForUpdates).mockRejectedValueOnce(new Error('HttpError: 404'));
+
+    registerUpdateIpcHandlers();
+    const check = vi
+      .mocked(ipcMain.handle)
+      .mock.calls.find(([name]) => name === 'check-for-updates')![1];
+    await check({} as never);
+
+    expect(githubUpdater.checkForUpdates).not.toHaveBeenCalled();
   });
 });
